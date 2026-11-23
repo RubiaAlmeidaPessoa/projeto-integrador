@@ -1,0 +1,51 @@
+{% extends "alunos/base.html" %}
+{% block title %}Assistente IA{% endblock %}
+{% block content %}
+<h2 class="mb-1">🤖 Assistente de indicadores</h2>
+<p class="text-muted">Pergunte sobre os números da academia. A IA responde usando apenas dados agregados do sistema, sem nomes de alunos.</p>
+
+<form method="post" id="form-ia" class="mb-3">
+    {% csrf_token %}
+    <div class="input-group">
+        <input type="text" name="pergunta" id="pergunta" class="form-control" maxlength="300"
+               placeholder="Ex: Quantos alunos ativos temos?" value="{{ pergunta }}" required>
+        <button type="submit" id="btn-ia" class="btn" style="background:#ff6b00; color:#fff;">Perguntar</button>
+    </div>
+</form>
+
+<div class="mb-4">
+    <span class="text-muted small">Sugestões:</span>
+    <button type="button" class="btn btn-sm btn-outline-secondary exemplo">Quantos alunos ativos temos?</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary exemplo">Como está a inadimplência?</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary exemplo">Qual aula está mais cheia?</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary exemplo">Quantos check-ins tivemos neste mês?</button>
+</div>
+
+{% if resposta %}
+<div class="card p-3 mb-2">
+    <p class="text-muted small mb-1">Pergunta: {{ pergunta }}</p>
+    <p class="mb-0">{{ resposta|linebreaksbr }}</p>
+</div>
+<p class="text-muted small">Resposta gerada por IA a partir dos indicadores do sistema. Confira números importantes nas telas de consulta.</p>
+{% endif %}
+
+<details class="mt-3">
+    <summary class="text-muted small">Ver os dados enviados à IA</summary>
+    <pre class="bg-white border rounded p-3 mt-2 small">{{ dados_json }}</pre>
+</details>
+
+<script>
+document.querySelectorAll(".exemplo").forEach(function (b) {
+    b.addEventListener("click", function () {
+        var campo = document.getElementById("pergunta");
+        campo.value = b.textContent;
+        campo.focus();
+    });
+});
+document.getElementById("form-ia").addEventListener("submit", function () {
+    var btn = document.getElementById("btn-ia");
+    btn.disabled = true;
+    btn.textContent = "Consultando...";
+});
+</script>
+{% endblock %}

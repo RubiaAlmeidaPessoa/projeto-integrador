@@ -1,0 +1,62 @@
+{% extends "alunos/base.html" %}
+{% block title %}Sugestão de treino{% endblock %}
+{% block content %}
+<h2 class="mb-1">🤖 Sugestão de treino com IA</h2>
+<p class="text-muted">Escolha suas preferências e receba uma sugestão de treino semanal. A IA recebe apenas essas quatro escolhas, nenhum dado pessoal.</p>
+
+{% if erro %}<div class="alert alert-warning">{{ erro }}</div>{% endif %}
+
+<form method="post" id="form-treino" class="row g-3 mb-4">
+    {% csrf_token %}
+    <div class="col-md-6">
+        <label class="form-label">Objetivo</label>
+        <select name="objetivo" class="form-select" required>
+            {% for o in objetivos %}
+            <option value="{{ o }}" {% if escolha.objetivo == o %}selected{% endif %}>{{ o }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Nível</label>
+        <select name="nivel" class="form-select" required>
+            {% for n in niveis %}
+            <option value="{{ n }}" {% if escolha.nivel == n %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Dias de treino por semana</label>
+        <select name="dias" class="form-select" required>
+            {% for d in dias_opcoes %}
+            <option value="{{ d }}" {% if escolha.dias == d|stringformat:"s" %}selected{% endif %}>{{ d }} dias</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Duração de cada treino</label>
+        <select name="duracao" class="form-select" required>
+            {% for t in duracoes %}
+            <option value="{{ t }}" {% if escolha.duracao == t|stringformat:"s" %}selected{% endif %}>{{ t }} minutos</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-12">
+        <button type="submit" id="btn-treino" class="btn" style="background:#ff6b00; color:#fff;">Gerar sugestão</button>
+    </div>
+</form>
+
+{% if sugestao %}
+<div class="card p-3 mb-2">
+    <p class="mb-0">{{ sugestao|linebreaksbr }}</p>
+</div>
+<p class="text-muted small">Sugestão gerada por IA, de caráter geral. Não substitui a orientação de um instrutor nem de um profissional de saúde.</p>
+{% endif %}
+
+<script>
+document.getElementById("form-treino").addEventListener("submit", function () {
+    var btn = document.getElementById("btn-treino");
+    btn.disabled = true;
+    btn.textContent = "Gerando...";
+});
+</script>
+{% endblock %}

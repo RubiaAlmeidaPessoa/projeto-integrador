@@ -1,0 +1,121 @@
+{% extends "alunos/base.html" %}
+{% load static %}
+{% block body_class %}no-sidebar login-bg{% endblock %}
+{% block messages %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    body.login-bg {
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                    url("{% static 'alunos/img/fundo.jpg' %}") center / cover no-repeat fixed;
+        background-color: #1c1c1c;
+    }
+    .login-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+    }
+    .login-box { width: 440px; max-width: 100%; font-size: 14px; }
+    .login-card {
+        background: #111;
+        border: 1px solid #333;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    .login-header { background: #1c1c1c; padding: 18px 20px; text-align: center; }
+    .login-header h1 { margin: 0; font-size: 18px; font-weight: 700; color: #f5dd5d; }
+    .login-body { padding: 20px 24px; color: #fff; }
+    .campo { margin-bottom: 14px; }
+    .login-body label { display: block; margin-bottom: 4px; line-height: 2; }
+    .login-body .form-control {
+        background: #111;
+        color: #fff;
+        border: 1px solid #333;
+        border-radius: 4px;
+        padding: 9px 10px;
+        font-size: 14px;
+    }
+    .login-body .form-control:focus {
+        background: #111;
+        color: #fff;
+        border-color: #ff6b00;
+        box-shadow: none;
+    }
+    .ajuda { color: #aaa; font-size: 12px; margin-top: 4px; }
+    .ajuda ul { margin: 4px 0 0; padding-left: 18px; }
+    .erro { color: #ff9b9b; font-size: 13px; margin-top: 4px; }
+    .login-info {
+        background: #3a3315;
+        color: #f5dd5d;
+        border: 1px solid #6a5a1a;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin-bottom: 16px;
+    }
+    .login-sucesso {
+        background: #1c3a24;
+        color: #9be3ad;
+        border: 1px solid #2a6a3a;
+        padding: 10px 14px;
+        border-radius: 4px;
+    }
+    .login-erro {
+        background: #4a1c1c;
+        color: #ff9b9b;
+        border: 1px solid #7a2a2a;
+        padding: 10px 14px;
+        border-radius: 4px;
+    }
+    .btn-acessar {
+        display: block;
+        margin: 18px auto 0;
+        background: #ff6b00;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        width: max-content;
+    }
+    .btn-acessar:hover { background: #e05e00; color: #fff; }
+    .btn-contorno {
+        display: block;
+        margin: 10px auto 0;
+        border: 1px solid #ff6b00;
+        color: #fff;
+        padding: 9px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        text-align: center;
+    }
+    .btn-contorno:hover { background: #ff6b00; color: #fff; }
+    .voltar {
+        display: block;
+        margin-top: 18px;
+        text-align: center;
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.85;
+    }
+    .voltar:hover { opacity: 1; color: #fff; }
+</style>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+    <div class="login-box">
+        <div class="login-card">
+            <div class="login-header"><h1>🏋️ {% block card_titulo %}{% endblock %}</h1></div>
+            <div class="login-body">{% block card_corpo %}{% endblock %}</div>
+        </div>
+        {% block links_abaixo %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

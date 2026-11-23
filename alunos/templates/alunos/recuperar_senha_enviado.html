@@ -1,0 +1,14 @@
+{% extends "alunos/auth_base.html" %}
+{% block title %}Verifique seu e-mail{% endblock %}
+{% block card_titulo %}Verifique seu e-mail{% endblock %}
+
+{% block card_corpo %}
+<div class="login-sucesso">
+    Se existir um cadastro com esse e-mail, enviamos as instruções para criar uma nova senha.
+    O link vale por 1 hora. Confira também a caixa de spam.
+</div>
+{% endblock %}
+
+{% block links_abaixo %}
+<a href="{% url 'home' %}" class="voltar">← Voltar ao início</a>
+{% endblock %}

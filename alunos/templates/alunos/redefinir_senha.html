@@ -1,0 +1,27 @@
+{% extends "alunos/auth_base.html" %}
+{% block title %}Nova senha{% endblock %}
+{% block card_titulo %}Criar nova senha{% endblock %}
+
+{% block card_corpo %}
+{% if validlink %}
+<form method="post">
+    {% csrf_token %}
+    {% for campo in form %}
+    <div class="campo">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.help_text %}<div class="ajuda">{{ campo.help_text|safe }}</div>{% endif %}
+        {% for erro in campo.errors %}<div class="erro">{{ erro }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn-acessar">Salvar nova senha</button>
+</form>
+{% else %}
+<div class="login-erro">Este link de recuperação é inválido, expirou ou já foi usado.</div>
+<a href="{% url 'password_reset' %}" class="btn-acessar">Pedir um novo link</a>
+{% endif %}
+{% endblock %}
+
+{% block links_abaixo %}
+<a href="{% url 'home' %}" class="voltar">← Voltar ao início</a>
+{% endblock %}

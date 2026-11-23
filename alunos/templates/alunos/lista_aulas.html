@@ -1,19 +1,28 @@
 {% extends "alunos/base.html" %}
 {% block title %}Aulas Coletivas{% endblock %}
 {% block content %}
-<h2 class="mb-4">Aulas Coletivas</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Aulas Coletivas</h2>
+    <a href="{% url 'aula_nova' %}" class="btn" style="background:#ff6b00; color:#fff;">+ Nova aula</a>
+</div>
 <div class="row">
     {% for aula in aulas %}
     <div class="col-md-6 mb-4">
         <div class="card p-3">
             <h5>{{ aula.nome }}</h5>
             <p class="text-muted mb-1">
-                {{ aula.get_dia_semana_display }} às {{ aula.horario }} —
+                {{ aula.get_dia_semana_display }} às {{ aula.horario|time:"H:i" }} —
                 Instrutor: {{ aula.instrutor.nome|default:"a definir" }}
             </p>
-            <span class="badge bg-warning text-dark mb-2">
-                {{ aula.inscricoes.count }} / {{ aula.vagas }} vagas ocupadas
-            </span>
+            <div class="mb-3">
+                <span class="badge bg-warning text-dark">
+                    {{ aula.inscricoes.count }} / {{ aula.vagas }} vagas ocupadas
+                </span>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{% url 'aula_editar' aula.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <a href="{% url 'aula_excluir' aula.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+            </div>
         </div>
     </div>
     {% empty %}

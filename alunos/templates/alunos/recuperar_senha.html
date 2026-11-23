@@ -1,0 +1,22 @@
+{% extends "alunos/auth_base.html" %}
+{% block title %}Recuperar senha{% endblock %}
+{% block card_titulo %}Recuperar senha{% endblock %}
+
+{% block card_corpo %}
+<div class="login-info">Informe o e-mail do seu cadastro. Enviaremos um link para você criar uma nova senha.</div>
+<form method="post">
+    {% csrf_token %}
+    {% for campo in form %}
+    <div class="campo">
+        <label for="{{ campo.id_for_label }}">E-mail cadastrado</label>
+        {{ campo }}
+        {% for erro in campo.errors %}<div class="erro">{{ erro }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn-acessar">Enviar link de recuperação</button>
+</form>
+{% endblock %}
+
+{% block links_abaixo %}
+<a href="{% url 'home' %}" class="voltar">← Voltar ao início</a>
+{% endblock %}

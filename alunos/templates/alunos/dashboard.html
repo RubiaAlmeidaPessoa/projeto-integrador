@@ -1,0 +1,219 @@
+{% extends "alunos/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<style>
+    .kpi { border-left: 5px solid #ff6b00; height: 100%; transition: transform 0.15s ease; }
+    .kpi:hover { transform: translateY(-2px); }
+    .kpi.alerta { border-left-color: #c62828; }
+    .kpi.ok { border-left-color: #2e7d32; }
+    .kpi .rotulo { font-size: 0.85rem; color: #6c757d; }
+    .kpi .valor { font-size: 2rem; font-weight: 700; line-height: 1.1; color: #1c1c1c; }
+    .kpi .detalhe { font-size: 0.8rem; color: #6c757d; }
+    .caixa-grafico { position: relative; height: 260px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">Dashboard</h2>
+        <p class="text-muted mb-0">Visão geral da academia em {{ d.hoje|date:"d/m/Y" }}</p>
+    </div>
+    <a href="{% url 'assistente_ia' %}" class="btn" style="background:#ff6b00; color:#fff;">🤖 Perguntar à IA</a>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <a href="{% url 'lista_matriculas' %}" class="text-decoration-none">
+            <div class="card kpi ok p-3">
+                <div class="rotulo">Alunos ativos</div>
+                <div class="valor">{{ d.alunos_ativos }}</div>
+                <div class="detalhe">com matrícula ativa, de {{ d.total_alunos }} cadastrados</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_alunos' %}" class="text-decoration-none">
+            <div class="card kpi p-3">
+                <div class="rotulo">Novos alunos no mês</div>
+                <div class="valor">{{ d.novos_mes }}</div>
+                <div class="detalhe">cadastrados desde o dia 1</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_pagamentos' %}" class="text-decoration-none">
+            <div class="card kpi {% if d.inadimplencia.qtd %}alerta{% else %}ok{% endif %} p-3">
+                <div class="rotulo">Inadimplência</div>
+                <div class="valor">{{ d.inadimplencia.taxa|floatformat:1 }}%</div>
+                <div class="detalhe">{{ d.inadimplencia.qtd }} pagamento(s) em atraso, R$ {{ d.inadimplencia.valor|floatformat:2 }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_checkins' %}" class="text-decoration-none">
+            <div class="card kpi p-3">
+                <div class="rotulo">Check-ins no mês</div>
+                <div class="valor">{{ d.checkins_mes }}</div>
+                <div class="detalhe">média de {{ d.media_dia|floatformat:1 }} por dia</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <a href="{% url 'lista_matriculas' %}" class="text-decoration-none">
+            <div class="card kpi p-3">
+                <div class="rotulo">Matrículas vencendo em 7 dias</div>
+                <div class="valor">{{ d.vencendo_7dias }}</div>
+                <div class="detalhe">oportunidade de renovação</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_matriculas' %}" class="text-decoration-none">
+            <div class="card kpi {% if d.vencidas_ativas %}alerta{% else %}ok{% endif %} p-3">
+                <div class="rotulo">Matrículas vencidas ainda ativas</div>
+                <div class="valor">{{ d.vencidas_ativas }}</div>
+                <div class="detalhe">renovar ou encerrar</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_pagamentos' %}" class="text-decoration-none">
+            <div class="card kpi p-3">
+                <div class="rotulo">A receber</div>
+                <div class="valor">R$ {{ d.a_receber|floatformat:2 }}</div>
+                <div class="detalhe">pendentes e atrasados</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'lista_pagamentos' %}" class="text-decoration-none">
+            <div class="card kpi ok p-3">
+                <div class="rotulo">Pago (vencimentos do mês)</div>
+                <div class="valor">R$ {{ d.recebido_mes|floatformat:2 }}</div>
+                <div class="detalhe">pagamentos quitados com vencimento neste mês</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-8">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Check-ins nos últimos 14 dias</h6>
+            <div class="caixa-grafico"><canvas id="graf-checkins"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Alunos ativos por plano</h6>
+            {% if graficos.planos.labels %}
+            <div class="caixa-grafico"><canvas id="graf-planos"></canvas></div>
+            {% else %}
+            <p class="text-muted">Ainda não há matrículas ativas.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Pagamentos por status</h6>
+            <div class="caixa-grafico"><canvas id="graf-pagamentos"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Frequência por dia da semana (30 dias)</h6>
+            <div class="caixa-grafico"><canvas id="graf-semana"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Ocupação das aulas</h6>
+            {% for a in d.aulas %}
+            <div class="mb-3">
+                <div class="d-flex justify-content-between small">
+                    <span>{{ a.rotulo }}</span>
+                    <span>{{ a.inscritos }}/{{ a.vagas }} ({{ a.ocupacao }}%)</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar" style="width: {{ a.ocupacao }}%; background: #ff6b00;"></div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">Nenhuma aula cadastrada.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{{ graficos|json_script:"dados-graficos" }}
+<script>
+    const g = JSON.parse(document.getElementById("dados-graficos").textContent);
+    const LARANJA = "#ff6b00";
+    const opcoesBarras = {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+    };
+
+    new Chart(document.getElementById("graf-checkins"), {
+        type: "line",
+        data: {
+            labels: g.checkins14.labels,
+            datasets: [{
+                label: "Check-ins",
+                data: g.checkins14.valores,
+                borderColor: LARANJA,
+                backgroundColor: "rgba(255, 107, 0, 0.15)",
+                fill: true,
+                tension: 0.3,
+            }],
+        },
+        options: opcoesBarras,
+    });
+
+    const canvasPlanos = document.getElementById("graf-planos");
+    if (canvasPlanos) {
+        new Chart(canvasPlanos, {
+            type: "doughnut",
+            data: {
+                labels: g.planos.labels,
+                datasets: [{
+                    data: g.planos.valores,
+                    backgroundColor: [LARANJA, "#1c1c1c", "#f5dd5d", "#64748b", "#2e7d32", "#c62828"],
+                }],
+            },
+            options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } },
+        });
+    }
+
+    new Chart(document.getElementById("graf-pagamentos"), {
+        type: "bar",
+        data: {
+            labels: g.pagamentos.labels,
+            datasets: [{
+                data: g.pagamentos.valores,
+                backgroundColor: ["#2e7d32", "#f5b700", "#c62828"],
+            }],
+        },
+        options: opcoesBarras,
+    });
+
+    new Chart(document.getElementById("graf-semana"), {
+        type: "bar",
+        data: {
+            labels: g.semana.labels,
+            datasets: [{ data: g.semana.valores, backgroundColor: LARANJA }],
+        },
+        options: opcoesBarras,
+    });
+</script>
+{% endblock %}

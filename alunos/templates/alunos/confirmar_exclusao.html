@@ -1,0 +1,14 @@
+{% extends "alunos/base.html" %}
+{% block title %}Excluir{% endblock %}
+{% block content %}
+<h2 class="mb-4">Excluir {{ nome }}</h2>
+<div class="card p-4" style="max-width: 640px;">
+    <p>Tem certeza que deseja excluir <strong>{{ object }}</strong>? Esta ação não pode ser desfeita.</p>
+    {% if aviso %}<div class="alert alert-warning">{{ aviso }}</div>{% endif %}
+    <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sim, excluir</button>
+        <a href="{{ voltar }}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

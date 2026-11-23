@@ -1,14 +1,22 @@
 {% extends "alunos/base.html" %}
 {% block title %}Alunos{% endblock %}
 {% block content %}
-<h2 class="mb-4">Nossos Alunos</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Nossos Alunos</h2>
+    <a href="{% url 'aluno_novo' %}" class="btn" style="background:#ff6b00; color:#fff;">+ Novo aluno</a>
+</div>
 <div class="row">
     {% for aluno in alunos %}
     <div class="col-md-4 mb-3">
         <div class="card p-3">
             <h5>{{ aluno.nome }}</h5>
             <p class="text-muted mb-1">{{ aluno.email }}</p>
-            <span class="badge bg-warning text-dark">{{ aluno.plano_atual.nome|default:"Sem plano" }}</span>
+            <p class="text-muted small mb-2">Acesso: {{ aluno.usuario.username|default:"sem login" }}</p>
+            <span class="badge bg-warning text-dark mb-3">{{ aluno.plano_atual.nome|default:"Sem plano" }}</span>
+            <div class="d-flex gap-2">
+                <a href="{% url 'aluno_editar' aluno.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <a href="{% url 'aluno_excluir' aluno.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+            </div>
         </div>
     </div>
     {% empty %}

@@ -1,0 +1,10 @@
+{% extends "alunos/auth_base.html" %}
+{% block title %}Senha alterada{% endblock %}
+{% block card_titulo %}Senha alterada{% endblock %}
+
+{% block card_corpo %}
+<div class="login-sucesso">Sua senha foi alterada com sucesso. Agora é só entrar com a nova senha.</div>
+<a href="{% url 'aluno_login' %}" class="btn-contorno">Entrar como aluno</a>
+<a href="{% url 'instrutor_login' %}" class="btn-contorno">Entrar como instrutor</a>
+<a href="{% url 'admin_login' %}" class="btn-contorno">Entrar como administrador</a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "alunos/base.html" %}
+{% block title %}Editar Ficha{% endblock %}
+{% block content %}
+<h2 class="mb-4">Ficha de {{ ficha.aluno.nome }}</h2>
+<p class="text-muted">Objetivo: {{ ficha.objetivo|default:"não informado" }}</p>
+
+<ul class="list-group mb-4">
+    {% for ex in ficha.exercicios.all %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ ex.nome }}</span>
+        <span class="text-muted">{{ ex.series }}x{{ ex.repeticoes }}</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">Nenhum exercício adicionado ainda.</li>
+    {% endfor %}
+</ul>
+
+<form method="post" class="row g-2 align-items-end">
+    {% csrf_token %}
+    <div class="col-md-5">
+        <label class="form-label">Exercício</label>
+        <input type="text" name="nome" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Séries</label>
+        <input type="number" name="series" class="form-control" value="3" min="1">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Repetições</label>
+        <input type="number" name="repeticoes" class="form-control" value="12" min="1">
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn" style="background:#ff6b00; color:#fff;">+</button>
+    </div>
+</form>
+
+<a href="{% url 'criar_ficha' %}" class="btn btn-outline-secondary mt-4">Concluir ficha</a>
+{% endblock %}

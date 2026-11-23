@@ -2,6 +2,7 @@
 {% load static %}
 {% block title %}Login do Aluno{% endblock %}
 {% block body_class %}no-sidebar login-bg{% endblock %}
+{% block messages %}{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -86,13 +87,37 @@
         margin-bottom: 16px;
         font-size: 14px;
     }
-    .voltar {
+    .login-sucesso {
+        background: #1c3a24;
+        color: #9be3ad;
+        border: 1px solid #2a6a3a;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+    .links-abaixo {
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
         margin-top: 18px;
         text-align: center;
+    }
+    .btn-cadastrar {
+        display: inline-block;
+        padding: 8px 22px;
+        border: 1px solid #ff6b00;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    .btn-cadastrar:hover { background: #ff6b00; color: #fff; }
+    .voltar {
+        display: block;
+        margin-top: 14px;
         color: #fff;
         text-decoration: none;
         opacity: 0.85;
@@ -112,6 +137,7 @@
                 <h1>🏋️ Academia FitPro — Área do Aluno</h1>
             </div>
             <div class="login-body">
+                {% for m in messages %}<div class="login-sucesso">{{ m }}</div>{% endfor %}
                 {% if erro %}<div class="login-erro">{{ erro }}</div>{% endif %}
                 <form method="post">
                     {% csrf_token %}
@@ -123,7 +149,11 @@
                 </form>
             </div>
         </div>
-        <a href="{% url 'home' %}" class="voltar">← Voltar ao início</a>
+        <div class="links-abaixo">
+            <a href="{% url 'cadastro_aluno' %}" class="btn-cadastrar">Ainda não tem conta? Cadastre-se</a>
+            <a href="{% url 'home' %}" class="voltar">← Voltar ao início</a>
+            <a href="{% url 'password_reset' %}" class="voltar">Esqueci minha senha</a>
+        </div>
     </div>
 </div>
 {% endblock %}

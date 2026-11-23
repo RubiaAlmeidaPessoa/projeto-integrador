@@ -1,22 +1,20 @@
 {% extends "alunos/base.html" %}
 {% block title %}Pagamentos{% endblock %}
 {% block content %}
-<h2 class="mb-4">Pagamentos</h2>
-<table class="table bg-white">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Pagamentos</h2>
+    <a href="{% url 'pagamento_novo' %}" class="btn" style="background:#ff6b00; color:#fff;">+ Novo pagamento</a>
+</div>
+<table class="table bg-white align-middle">
     <thead>
-        <tr>
-            <th>Aluno</th>
-            <th>Valor</th>
-            <th>Vencimento</th>
-            <th>Status</th>
-        </tr>
+        <tr><th>Aluno</th><th>Valor</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr>
     </thead>
     <tbody>
         {% for p in pagamentos %}
         <tr>
             <td>{{ p.matricula.aluno.nome }}</td>
             <td>R$ {{ p.valor }}</td>
-            <td>{{ p.data_vencimento }}</td>
+            <td>{{ p.data_vencimento|date:"d/m/Y" }}</td>
             <td>
                 {% if p.status == "PAGO" %}
                     <span class="badge bg-success">Pago</span>
@@ -26,9 +24,21 @@
                     <span class="badge bg-danger">Atrasado</span>
                 {% endif %}
             </td>
+            <td>
+                <div class="d-flex gap-2">
+                    {% if p.status != "PAGO" %}
+                    <form method="post" action="{% url 'marcar_pago' p.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">Marcar como pago</button>
+                    </form>
+                    {% endif %}
+                    <a href="{% url 'pagamento_editar' p.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                    <a href="{% url 'pagamento_excluir' p.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+                </div>
+            </td>
         </tr>
         {% empty %}
-        <tr><td colspan="4">Nenhum pagamento registrado ainda.</td></tr>
+        <tr><td colspan="5">Nenhum pagamento registrado ainda.</td></tr>
         {% endfor %}
     </tbody>
 </table>

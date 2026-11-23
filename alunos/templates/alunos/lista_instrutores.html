@@ -1,14 +1,35 @@
 {% extends "alunos/base.html" %}
 {% block title %}Instrutores{% endblock %}
 {% block content %}
-<h2 class="mb-4">Nossos Instrutores</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Nossos Instrutores</h2>
+    <a href="{% url 'instrutor_novo' %}" class="btn" style="background:#ff6b00; color:#fff;">+ Novo instrutor</a>
+</div>
 <div class="row">
     {% for instrutor in instrutores %}
     <div class="col-md-4 mb-3">
         <div class="card p-3">
             <h5>{{ instrutor.nome }}</h5>
             <p class="text-muted mb-1">{{ instrutor.email }}</p>
-            <span class="badge bg-warning text-dark">{{ instrutor.especialidade }}</span>
+            <p class="text-muted small mb-2">Acesso: {{ instrutor.usuario.username|default:"sem login" }}</p>
+            <div class="mb-3">
+                <span class="badge bg-warning text-dark">{{ instrutor.especialidade }}</span>
+                {% if instrutor.aprovado %}
+                    <span class="badge bg-success">Acesso aprovado</span>
+                {% else %}
+                    <span class="badge bg-danger">Aguardando aprovação</span>
+                {% endif %}
+            </div>
+            <div class="d-flex gap-2">
+                {% if not instrutor.aprovado %}
+                <form method="post" action="{% url 'aprovar_instrutor' instrutor.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-success">Aprovar</button>
+                </form>
+                {% endif %}
+                <a href="{% url 'instrutor_editar' instrutor.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <a href="{% url 'instrutor_excluir' instrutor.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
+            </div>
         </div>
     </div>
     {% empty %}

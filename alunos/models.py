@@ -27,9 +27,11 @@ class Aluno(models.Model):
 
 
 class Instrutor(models.Model):
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     nome = models.CharField(max_length=100)
     email = models.EmailField()
     especialidade = models.CharField(max_length=100, help_text="Ex: Musculação, Funcional, Natação")
+    aprovado = models.BooleanField(default=True, help_text="Desmarque para bloquear o acesso do instrutor ao sistema.")
 
     def __str__(self):
         return self.nome

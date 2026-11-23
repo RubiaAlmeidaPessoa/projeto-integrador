@@ -20,6 +20,11 @@
         color: #fff;
         padding: 20px;
     }
+    .home-logo {
+        width: 140px;
+        height: 140px;
+        margin-bottom: 18px;
+    }
 </style>
 {% endblock %}
 
@@ -27,11 +32,13 @@
 
 {% block content %}
 <div class="home-hero">
-    <h1 class="display-4 fw-bold">🏋️ Bem-vindo à Academia FitPro</h1>
+    <img src="{% static 'alunos/img/logo-icone.svg' %}" alt="Academia FitPro" class="home-logo">
+    <h1 class="display-4 fw-bold">Bem-vindo à Academia FitPro</h1>
     <p class="fs-5 mb-4">Escolha como deseja entrar no sistema.</p>
     <div class="d-flex gap-3">
         <a href="{% url 'aluno_login' %}" class="btn btn-lg btn-outline-light" style="background:#ff6b00; color:#fff;">Sou aluno</a>
-        <a href="{% url 'admin:login' %}" class="btn btn-lg btn-outline-light" style="background:#102370; color:#fff;">Administrador</a>
+        <a href="{% url 'admin_login' %}" class="btn btn-lg btn-outline-light" style="background:#102370; color:#fff;">Administrador</a>
+        <a href="{% url 'instrutor_login' %}" class="btn btn-lg btn-outline-light" style="background:#ff6b00; color:#fff;">Sou instrutor</a>
     </div>
 </div>
 {% endblock %}
