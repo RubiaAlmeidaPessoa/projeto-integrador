@@ -11,9 +11,9 @@ from .decorators import admin_required
 @method_decorator(admin_required, name="dispatch")
 class CrudCreate(CreateView):
     template_name = "alunos/form.html"
-    nome = "registro"      # ex.: "plano"
+    nome = "registro"      
     titulo = "Novo cadastro"
-    lista = None           # nome da rota da lista, ex.: "lista_planos"
+    lista = None           
 
     def get_success_url(self):
         return reverse_lazy(self.lista)
