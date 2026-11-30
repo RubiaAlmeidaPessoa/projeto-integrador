@@ -24,7 +24,6 @@ def somar_meses(data, meses):
 
 
 class BootstrapFormMixin:
-    """Aplica o visual do Bootstrap em todos os campos do formulário."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -102,7 +101,6 @@ class ContaUsuarioForm(BootstrapFormMixin, forms.ModelForm):
             if not username:
                 self.add_error("username", "O usuário de acesso não pode ficar vazio.")
         else:
-            # cadastro antigo, sem login: o acesso é opcional, mas precisa estar completo
             if username and not senha:
                 self.add_error("password", "Informe uma senha para criar o acesso.")
             if senha and not username:
@@ -197,7 +195,7 @@ class MatriculaForm(BootstrapFormMixin, forms.ModelForm):
         self.fields["aluno"].queryset = Aluno.objects.order_by("nome")
         self.fields["data_vencimento"].required = False
         if self.instance.pk:
-            del self.fields["gerar_pagamento"]  # só faz sentido no cadastro
+            del self.fields["gerar_pagamento"]  
         else:
             self.fields["data_inicio"].initial = timezone.localdate()
 
